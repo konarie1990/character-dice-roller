@@ -1,0 +1,6 @@
+{
+  "name": "Beastforge Dice",
+  "description": "An anime-inspired heroic dice roller featuring animated beast warrior throws, bespoke character theme music, and a real-time 3D physics dice arena.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

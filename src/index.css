@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Barlow Condensed', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #090b11;
+    color: #f8fafc;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compositor-only anime energy animations */
+@keyframes impactFlash {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  22% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes slamIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.45) translateY(-10px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.95) translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes speedSpin {
+  0% {
+    transform: rotate(0deg) scale(1.15);
+  }
+  100% {
+    transform: rotate(360deg) scale(1.15);
+  }
+}
+
+@keyframes heroBreathe {
+  0%,
+  100% {
+    transform: scale(1.02);
+  }
+  50% {
+    transform: scale(1.055);
+  }
+}
+
+@keyframes arenaShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  15% { transform: translate3d(-6px, 4px, 0); }
+  30% { transform: translate3d(6px, -4px, 0); }
+  45% { transform: translate3d(-4px, -3px, 0); }
+  60% { transform: translate3d(4px, 3px, 0); }
+  75% { transform: translate3d(-2px, 1px, 0); }
+}
+
+.animate-impact-flash {
+  animation: impactFlash 210ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slam-in {
+  animation: slamIn 340ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-speed-spin {
+  animation: speedSpin 24s linear infinite;
+}
+
+.animate-hero-breathe {
+  animation: heroBreathe 7s ease-in-out infinite;
+}
+
+.animate-arena-shake {
+  animation: arenaShake 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Anime radial speed lines overlay (pure CSS, zero layout thrash) */
+.anime-speed-lines {
+  background-image: repeating-conic-gradient(
+    from 0deg,
+    transparent 0deg 4deg,
+    var(--hero-speedline, rgba(255, 255, 255, 0.08)) 4deg 5.2deg,
+    transparent 5.2deg 11deg
+  );
+  -webkit-mask-image: radial-gradient(circle at center, transparent 34%, black 82%);
+  mask-image: radial-gradient(circle at center, transparent 34%, black 82%);
+}
+
+/* Custom sleek scrollbar for history drawer */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 3px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-speed-spin,
+  .animate-hero-breathe,
+  .animate-arena-shake,
+  .animate-slam-in,
+  .animate-impact-flash {
+    animation: none !important;
+  }
+}
